@@ -57,23 +57,20 @@
                 </select>
               </div>
             </form>
-			
-			
 
             <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
               <table class="table align-items-center table-flush dataTable" id="for-print">
                 <thead class="thead-light">
                   <tr>
                     <th scope="col">Участок</th>
+                    <th scope="col">Кад.<br>номер</th>
+                    <th scope="col">Площадь<br>кв.м</th>
                     <th scope="col">ФИО</th>
                     <th scope="col">Телефон</th>
                     <th scope="col">Договора</th>
                     <th scope="col">Счетчики</th>
 					<th scope="col">Модем</th>
-                    <th scope="col">
-						Баланс<br>
-						<span id="balance_name"></span>
-					</th>
+                    <th scope="col">Баланс<br><span id="balance_name"></span></th>
 					<th scope="col"></th>
                     <th scope="col"></th>
                   </tr>

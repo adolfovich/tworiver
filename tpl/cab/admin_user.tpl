@@ -104,6 +104,18 @@
                       <input type="text" class="form-control" id="userUchastok" name="uchastok" value="<?=$curr_user_data['uchastok']?>">
                     </div>
                   </div>
+                    <div class="form-group row">
+                        <label for="userCadNumber" class="col-sm-3 col-form-label">Кадастровый номер участка</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" id="userCadNumber" name="cad_number" value="<?=$curr_user_data['cad_number']?>">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="userPArea" class="col-sm-3 col-form-label">Площадь участка</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" id="userPArea" name="p_area" value="<?=$curr_user_data['p_area']?>">
+                        </div>
+                    </div>
                   <div class="form-group row">
                     <label for="userSMS" class="col-sm-3 col-form-label">Получать СМС</label>
                     <div class="col-sm-9">

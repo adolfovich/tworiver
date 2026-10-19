@@ -60,6 +60,24 @@ foreach ($users_arr as $user_id => $user_area) {
   $html .= '</div>';
   $html .= '</div>';
   $html .= '</td>';
+
+    $html .= '<td scope="row">';
+    $html .= '<div class="media align-items-center">';
+    $html .= '<div class="media-body">';
+    $html .= '<span class="name mb-0 text-sm">'.$user['cad_number'].'</span>';
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '</td>';
+
+    $html .= '<td scope="row">';
+    $html .= '<div class="media align-items-center">';
+    $html .= '<div class="media-body">';
+    $html .= '<span class="name mb-0 text-sm">'.round($user['p_area'], 2).'</span>';
+    $html .= '</div>';
+    $html .= '</div>';
+    $html .= '</td>';
+
+
   $html .= '<td class="budget text-wrap">';
   $html .= '<a href="/cab/admin_user?id='.$user['id'].'">'.$user['name'].'</a>';
   $html .= '</td>';

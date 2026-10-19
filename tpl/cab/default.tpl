@@ -15,9 +15,20 @@
   <div class="content-wrapper">
     <div class="row">
       <div class="col-md-12 grid-margin">
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="">
           <div>
-            <h4 class="font-weight-bold mb-0">Личный кабинет: участок №<?=$user_data['uchastok']?> <?=$user_data['name']?></h4>
+            <h4 class="font-weight-bold mb-0">
+                <div class="row">
+                    <div class="col">Личный кабинет: участок №<?=$user_data['uchastok']?> </div>
+                    <div class="col">Кадастровый номер: <?=$user_data['cad_number']?></div>
+                    <div class="col">Площадь (кв.м): <?=round($user_data['p_area'], 2)?></div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col"><?=$user_data['name']?></div>
+                </div>
+
+            </h4>
           </div>
 
         </div>

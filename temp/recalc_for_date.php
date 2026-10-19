@@ -1,6 +1,6 @@
 <?php
 
-https://xn----dtbffa7byadkn0c6c.xn--p1ai/temp/recalc_for_date.php?start_date=2024-01-09
+//https://xn----dtbffa7byadkn0c6c.xn--p1ai/temp/recalc_for_date.php?start_date=2024-01-09
 
 ini_set('error_reporting', E_ALL);
 ini_set('display_errors', 1);

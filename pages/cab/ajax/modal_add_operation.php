@@ -19,9 +19,9 @@ if (isset($_SESSION['id'])) {
     $json['html'] .= '<div class="form-group">';
     $json['html'] .= '<label for="balance_type">Тип баланса:</label>';
     $json['html'] .= '<select name="balance_type" class="form-control" id="balance_type">';
-    $json['html'] .= '<option value="0" disabled selected>Выбрать баланс</option>';
+    $json['html'] .= '<option value="0" disabled>Выбрать баланс</option>';
     $json['html'] .= '<option value="1">Электричество</option>';
-    $json['html'] .= '<option value="2">Членские взносы</option>';
+    $json['html'] .= '<option value="2" selected>Членские взносы</option>';
     $json['html'] .= '<option value="3">целевые взносы</option>';
     $json['html'] .= '</select>';
     $json['html'] .= '</div>';
@@ -30,8 +30,10 @@ if (isset($_SESSION['id'])) {
     $json['html'] .= '<label for="operation_type">Тип операции:</label>';
     $json['html'] .= '<select name="operation_type" class="form-control" id="operation_type">';
     if (!$get['operation_type']) {
-      $json['html'] .= '<option value="0" disabled selected>Выбрать операцию</option>';
+      $json['html'] .= '<option value="0" disabled>Выбрать операцию</option>';
     }
+
+      $get['operation_type'] = 2;
 
     $operations = $db->getAll("SELECT * FROM operations_jornal_types");
     foreach ($operations as $operation) {
