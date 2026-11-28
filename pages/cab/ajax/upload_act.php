@@ -39,12 +39,12 @@ if (isset($_SESSION['id'])) {
     } else {
       $permitted_chars = '0123456789abcdefghijklmnopqrstuvwxyz';
       $file_name = explode('.', $_FILES[0]['name']);
-      $rand_name = substr(str_shuffle($permitted_chars), 0, 10);
+      $rand_name = bin2hex(random_bytes(16));
 
-      //var_dump($_SERVER['DOCUMENT_ROOT']);
+      //var_dump(SNT_ROOT);
 
-      $uploaddir = $_SERVER['DOCUMENT_ROOT']."/uploads/";
-      $uploadfile = $uploaddir . $rand_name.'.'.$file_name[1];
+      $uploaddir = SNT_ROOT."/uploads/";
+      $uploadfile = $uploaddir . $rand_name.'.'.strtolower(end($file_name));
       if (move_uploaded_file($_FILES[0]['tmp_name'], $uploadfile)) {
           //echo "Файл корректен и был успешно загружен.\n";
           if ($form['uploadActDateFrom'] == '') $form['uploadActDateFrom'] = '1970-01-01';
@@ -54,7 +54,7 @@ if (isset($_SESSION['id'])) {
             'date_start' => $form['uploadActDateFrom'],
             'date_end' => $form['uploadActDateTo'],
             'comment' => $form['uploadActComment'],
-            'path' => 'uploads/'.$rand_name.'.'.$file_name[1],
+            'path' => 'uploads/'.$rand_name.'.'.strtolower(end($file_name)),
             'type' => $form['uploadActType'],
             'visible' => $form['uploadActVisible']
           ];

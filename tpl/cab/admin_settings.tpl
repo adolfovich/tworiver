@@ -16,7 +16,7 @@
           <div class="card-body pb-0">
             <p class="card-title"></p>
             <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center mb-4">
-                <form class="col-sm-12" action="?&action=save_settings" method="POST">
+                <form class="col-sm-12" action="?&action=save_settings" method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
                   <?php foreach ($all_settings as $setting) { ?>
 
                   <div class="form-group row">

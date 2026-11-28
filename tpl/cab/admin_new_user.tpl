@@ -16,7 +16,7 @@
           <div class="card-body pb-0">
             <p class="card-title">Данные пользователя</p>
             <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center mb-4">
-                <form class="col-sm-12" action="" method="POST">
+                <form class="col-sm-12" action="" method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
                   <div class="form-group row">
                     <label for="userName" class="col-sm-3 col-form-label">ФИО</label>
                     <div class="col-sm-9">

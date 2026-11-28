@@ -12,7 +12,7 @@ if (isset($_SESSION['id'])) {
   $json['html'] = '';
 
   $json['header'] = 'Оплата целевых взносов';
-  $json['html'] .= '<form>';
+  $json['html'] .= '<form><input type="hidden" id="paymentRequestKey" value="'.bin2hex(random_bytes(32)).'">';
   $json['html'] .= '<div class="form-group">';
   $json['html'] .= '<label for="electricAmount">Сумма оплаты:</label>';
   $json['html'] .= '<input type="number" name="numbers" class="form-control" id="electricAmount" aria-describedby="amountHelp" value="'.$amount.'">';

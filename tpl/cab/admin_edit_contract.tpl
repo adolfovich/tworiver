@@ -17,7 +17,7 @@
             <p class="card-title">Данные договора</p>
 
             <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center">
-              <form class="col-sm-12" action="?id=<?=$contract['id']?>&action=save_contract" method="POST">
+              <form class="col-sm-12" action="?id=<?=$contract['id']?>&action=save_contract" method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
                 <div class="form-group row">
                   <label for="contractNum" class="col-sm-3 col-form-label">Номер договора</label>
                   <div class="col-sm-9">

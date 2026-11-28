@@ -17,7 +17,7 @@
             <p class="card-title text-md-center text-xl-left">Загрузка показаний счетчиков из файла</p>
             <p class="text-md-center text-xl-left alert alert-danger">Внимание: Тип файла CSV (разделитель точка с запятой)</p>
 
-            <form id="upladIndications" method="POST" enctype="multipart/form-data" >
+            <form id="upladIndications" method="POST" enctype="multipart/form-data" ><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
                 <div class="form-row">
                     <div class="form-group col-md-4">
                         <label for="startDate">Дата начала периода</label>

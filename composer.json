@@ -1,0 +1,47 @@
+{
+    "name": "snt/control",
+    "description": "SNT management application",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=7.2",
+        "ext-mysqli": "*",
+        "ext-json": "*",
+        "ext-session": "*",
+        "ext-ctype": "*",
+        "ext-fileinfo": "*",
+        "ext-curl": "*",
+        "ext-openssl": "*",
+        "ext-mbstring": "*",
+        "phpmailer/phpmailer": "6.0.2"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "classes/PHPM",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "phpmailer/phpmailer": "6.0.2"
+                }
+            }
+        },
+        {
+            "packagist.org": false
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "classes/core.class.php",
+            "classes/safemysql.class.php"
+        ],
+        "psr-4": {
+            "Snt\\": "app/"
+        }
+    },
+    "config": {
+        "vendor-dir": "storage/dependencies",
+        "allow-plugins": {},
+        "sort-packages": true
+    }
+}

@@ -15,7 +15,7 @@
   </div>
   <div class="col-md-4">
     <?php
-    if ($core->login()) {
+    if ($isLoggedIn) {
     ?>
     <!-- User Widget -->
     <div class="card my-4">
@@ -53,8 +53,8 @@
   							$news_class = "";
   						}
               if ($news['discussed'] == 1) {
-                if ($core->login()) {
-                  $result_count_comment = $db->getOne("SELECT COUNT(*) FROM news_comments WHERE news = ".$news['id']." AND is_del = 0");
+                if ($isLoggedIn) {
+                  $result_count_comment = $newsCommentCounts[$news['id']];
                   $button = '<a class="btn btn-outline-info" href="news?news='.$news['id'].'#comments"> Обсуждение <span class="badge pull-right" style="margin-top: 3px; ">('.$result_count_comment.')</span></a>';
                 }
               }

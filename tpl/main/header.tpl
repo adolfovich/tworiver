@@ -8,7 +8,7 @@
   <meta name="description" content="">
   <meta name="author" content="">
 
-  <title><?=$core->cfgRead('siteName')?></title>
+  <title><?=$viewSettings['siteName']?></title>
 
   <!-- Bootstrap core CSS -->
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -31,6 +31,8 @@
   }
   </style>
 
+<meta name="csrf-token" content="<?=snt_csrf_token()?>">
+<script src="/js/security.js" defer></script>
 </head>
 
 <body>
@@ -58,7 +60,7 @@
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
     <div class="container">
-      <a class="navbar-brand" href="#"><img src="img/logo-mini.png" style="width: 30px; margin-right: 10px;"><?=$core->cfgRead('siteName')?></a>
+      <a class="navbar-brand" href="#"><img src="img/logo-mini.png" style="width: 30px; margin-right: 10px;"><?=$viewSettings['siteName']?></a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -80,11 +82,11 @@
           <?php
           }
 
-          if ($core->login()) {
+          if ($isLoggedIn) {
           ?>
 
           <li>
-            <form method="POST">
+            <form method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
             <span class="nav-link"><button name="auth" type="submit" class="btn btn-outline-secondary btn-sm" value="0">Выход</button></span>
           </li>
           <?php
@@ -97,9 +99,9 @@
                 Вход
               </button>
               <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                <form class="px-2 py-2" method="POST">
+                <form class="px-2 py-2" method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
                   <div class="input-group input-group-sm py-2">
-                    <input name="login" type="text" class="form-control" placeholder="Логин" aria-label="Логин" aria-describedby="basic-addon1" value="<?php if (isset($login)) echo $login?>">
+                    <input name="login" type="text" class="form-control" placeholder="Логин" aria-label="Логин" aria-describedby="basic-addon1" value="<?php if (isset($login)) echo htmlspecialchars($login, ENT_QUOTES, 'UTF-8')?>">
                   </div>
 
                   <div class="input-group input-group-sm py-2">

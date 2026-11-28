@@ -29,7 +29,7 @@
                   <div class="card border-bottom-0">
                     <div class="card-body">
                       <p class="card-title">Текущий членский взнос</p>
-                      <p class="" style="font-size: 2em;"><span class="text-danger"><?=$core->cfgRead('membership_rate')?></span> р/<?=$core->cfgRead('membership_period')?></p>
+                      <p class="" style="font-size: 2em;"><span class="text-danger"><?=$viewSettings['membership_rate']?></span> р/<?=$viewSettings['membership_period']?></p>
                     </div>
                   </div>
                 </div>
@@ -45,7 +45,7 @@
                 </div>
 
                 <div class="col-md-4 ">
-                  <?php if ($core->cfgRead('pay_enable') == 1) { ?>
+                  <?php if ($viewSettings['pay_enable'] == 1) { ?>
                     <div class="mb-3" style="font-size: 2em; width: 100%;"><a href="#" class="btn btn-success btn-sm btn-block" onClick="loadModal('modal_pay_membership')">Оплатить</a></div>
                   <?php } else { ?>
                   <div class="mb-3" style="font-size: 2em; width: 100%;"><a href="#" class="btn btn-secondary  btn-sm btn-block" disabled">Оплата отключена</a></div>

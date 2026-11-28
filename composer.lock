@@ -1,0 +1,57 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "97c34070dc1b62d24de9d53997c8f977",
+    "packages": [
+        {
+            "name": "phpmailer/phpmailer",
+            "version": "6.0.2",
+            "dist": {
+                "type": "path",
+                "url": "classes/PHPM",
+                "reference": "f86110185e9e3a570f0e09d577bfcaa2588fd57c"
+            },
+            "require": {
+                "ext-ctype": "*",
+                "ext-filter": "*",
+                "php": ">=5.5.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPMailer\\PHPMailer\\": "src/"
+                }
+            },
+            "license": [
+                "LGPL-2.1-only"
+            ],
+            "description": "Bundled PHPMailer 6.0.2; unchanged source snapshot",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": [],
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": ">=7.2",
+        "ext-mysqli": "*",
+        "ext-json": "*",
+        "ext-session": "*",
+        "ext-ctype": "*",
+        "ext-fileinfo": "*",
+        "ext-curl": "*",
+        "ext-openssl": "*",
+        "ext-mbstring": "*"
+    },
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
+}

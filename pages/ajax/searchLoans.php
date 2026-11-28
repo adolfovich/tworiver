@@ -1,12 +1,6 @@
 <?php
-session_start();
+require_once dirname(__DIR__, 2) . '/bootstrap.php';
 
-include ('../../_conf.php');
-include ('../../classes/safemysql.class.php');
-$db = new SafeMySQL(array('host' => $db_host,'user' => $db_user, 'pass' => $db_pass, 'db' => $db_name, 'charset' => 'utf8'));
-
-require_once('../../classes/core.class.php');
-$core  = new Core();
 
 $form = $core->form;
 

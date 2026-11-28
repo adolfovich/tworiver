@@ -67,10 +67,10 @@
             <i class="ti-settings text-primary"></i>
             Настройки
           </a>
-          <a class="dropdown-item" href="/cab/logout">
+          <form method="post" action="/cab/logout"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>"><button type="submit" class="dropdown-item">
             <i class="ti-power-off text-primary"></i>
             Выход
-          </a>
+          </button></form>
         </div>
       </li>
     </ul>

@@ -36,7 +36,7 @@
     <h2>Форма обратной связи</h2>
     <p>Для того что бы отправить сообщение Председателю правления СНТ заполните форму. Все поля обязательны для заполнения</p>
     <hr>
-    <form class="form-horizontal" role="form" method="POST">
+    <form class="form-horizontal" role="form" method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
       <input type="hidden" name="send_email" value="1">
       <?php
       if (isset($user_info['name'])) {

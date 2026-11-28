@@ -1,4 +1,6 @@
 <?php
+if (!defined('SNT_BOOTSTRAPPED')) { http_response_code(404); exit; }
+
 
 $loans = $db->getOne("SELECT SUM(amount) FROM loans WHERE user_id = ?i", $user_data['id']);
 $loans_payout = $db->getOne("SELECT SUM(payment_amount) FROM loans_payments WHERE loan IN (SELECT id FROM loans WHERE user_id = ?i)", $user_data['id']);

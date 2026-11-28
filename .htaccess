@@ -1,14 +1,7 @@
-
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.php [L]
-</IfModule>
-
- 
+Options -Indexes -MultiViews
 AddDefaultCharset utf-8
- RewriteEngine On
-RewriteCond %{HTTP:X-Forwarded-Proto} =http
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^public/ - [L]
+RewriteRule ^(?:css|js|img|fonts|vendor|vendors)/.*\.(?:css|js|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot|otf)$ public/$0 [L,NC]
+RewriteRule ^ public/index.php [L]

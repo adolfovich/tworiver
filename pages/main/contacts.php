@@ -1,4 +1,6 @@
 <?php
+if (!defined('SNT_BOOTSTRAPPED')) { http_response_code(404); exit; }
+
 
 $contacts = $db->getAll("SELECT * FROM contacts");
 

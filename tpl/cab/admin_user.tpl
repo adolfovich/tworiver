@@ -79,7 +79,7 @@
           <div class="card-body pb-0">
             <p class="card-title">Данные пользователя</p>
             <div class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center mb-4">
-                <form class="col-sm-12" action="?id=<?=$curr_user_data['id']?>&action=save_user" method="POST">
+                <form class="col-sm-12" action="?id=<?=$curr_user_data['id']?>&action=save_user" method="POST"><input type="hidden" name="_csrf" value="<?=snt_csrf_token()?>">
                   <div class="form-group row">
                     <label for="userName" class="col-sm-3 col-form-label">ФИО</label>
                     <div class="col-sm-9">
@@ -173,8 +173,7 @@
                         </div>
                       </div>
                     </li>
-                    <?php $contract_counters = $db->getAll("SELECT * FROM counters WHERE contract_id = ?i AND dismantling_date IS NULL",$contract['id'] ); ?>
-					<?php //var_dump($db->parse("SELECT * FROM counters WHERE contract_id = ?i AND dismantling_date IS NULL",$contract['id'] ));?>
+                    <?php $contract_counters = $countersByContract[$contract['id']]; ?>
                     <?php if (!$contract_counters) { ?>
                       <li class="list-group-item text-center">Нет счетчиков</li>
                     <?php } else { ?>
@@ -208,7 +207,7 @@
                       <?=$act['comment']?>
                     </div>
                     <div class="col-sm-1">
-                      <a href="/<?=$act['path']?>" target="_blank"><i class="fa fa-download" aria-hidden="true"></i></a>
+                      <a href="/download.php?kind=act&amp;id=<?=(int)$act['id']?>" target="_blank"><i class="fa fa-download" aria-hidden="true"></i></a>
                     </div>
                   </div>
                 </li>

@@ -1,80 +1,39 @@
 <?php
-
-if (isset($form["auth"])) {
-  if ($form["auth"]) {
-    $login = $form["login"];
-    $pass = $form["pass"];
-
-    if (isset($login) && strlen($login) != 0) {
-  		if (isset($pass) && strlen($pass) != 0) {
-
-  			$auth_login = $login;
-
-  			$result_auth = $db->getRow("SELECT * FROM users WHERE email = ?s", $auth_login);
-
-  			if ($result_auth) {
-
-  				$user_email = $result_auth['email'];
-  				$user_pass = $result_auth['pass'];
-  				$user_name = $result_auth['name'];
-  				$user_phone = $result_auth['phone'];
-  				$user_is_admin = $result_auth['is_admin'];
-  				$user_is_del = $result_auth['is_del'];
-
-  				if ($user_is_del == 1) {
-                    $message = ['type' => 'error', 'msg' => 'Данный пользователь заблокирован'];
-  					//$is_auth = 0;
-  				} else if ($user_pass != md5($pass)) {
-  					$message = ['type' => 'error', 'msg' => 'Не верный пароль'];
-  				} else if ($core->cfgRead('cabEnable') == 0 && $user_is_admin != 1) {
-                    $message = ['type' => 'error', 'msg' => 'Технические работы. Попробуйте позже.'];
-                } else {
-  					$is_auth = 1;
-  					//генерируем сессию
-  					$sid = md5(uniqid(rand(5,10), true));
-  					//добавляем сессию в базу
-                    $db->query("UPDATE users SET session = ?s WHERE email = ?s", $sid, $user_email);
-  					// добавить в куки сессию
-  					setcookie("session", $sid, time()+3600);  /* срок действия 1 час */
-  					// добавляем в куки email
-  					setcookie("user", $user_email, time()+2592000);  /* срок действия 30 дней */
-  					// добавляем в куки имя
-  					setcookie("user_name", $user_name, time()+2592000);  /* срок действия 30 дней */
-
-                    $_SESSION['login'] = $user_email;
-                    $_SESSION['id'] = $result_auth['id'];
-
-  					$location = "Location: /cab";
-  					header($location);
-  				}
-  			}	else {
-          $message = ['type' => 'error', 'msg' => 'Пользователь не найден'];
-  			}
-  		}	else {
-        $message = ['type' => 'error', 'msg' => 'Не введен пароль'];
-  		}
-  	}	else {
-  	  $message = ['type' => 'error', 'msg' => 'Не введен email'];
-  	}
-  } else {
-    session_destroy();
-  }
+if (!defined('SNT_BOOTSTRAPPED')) { http_response_code(404); exit; }
+if (isset($form['auth'])) {
+    snt_require_post();
+    $login = $form['login'] ?? '';
+    $pass = $_POST['pass'] ?? '';
+    if (!is_string($login) || !is_string($pass) || strlen($pass) > 72 || strpos($pass, "\0") !== false) snt_fail(422, 'Некорректные данные входа');
+    $result_auth = $db->getRow('SELECT * FROM users WHERE email = ?s', $login);
+    if (!$result_auth || !empty($result_auth['is_del']) || !snt_password_verify($pass, $result_auth['pass'])) {
+        $message = ['type' => 'error', 'msg' => 'Неверный логин или пароль'];
+    } elseif (!$core->cfgRead('cabEnable') && empty($result_auth['is_admin'])) {
+        $message = ['type' => 'error', 'msg' => 'Технические работы. Попробуйте позже.'];
+    } else {
+        if (password_needs_rehash($result_auth['pass'], PASSWORD_BCRYPT)) {
+            snt_password_storage_ready($db);
+            $hash = password_hash($pass, PASSWORD_BCRYPT);
+            $db->query('UPDATE users SET pass = ?s WHERE id = ?i', $hash, $result_auth['id']);
+            $result_auth['pass'] = $hash;
+        }
+        session_regenerate_id(true);
+        $_SESSION = ['id' => $result_auth['id'], 'login' => $result_auth['email'], 'auth_hash' => hash('sha256', $result_auth['pass'])];
+        snt_csrf_token();
+        header('Location: /cab', true, 303);
+        exit;
+    }
 }
-
 $menu = [
   ['name'=>'Главная', 'link' => '/'],
   ['name'=>'Новости', 'link' => 'news'],
   ['name'=>'Контакты', 'link' => 'contacts']
 ];
 
-include ('tpl/main/header.tpl');
 
-if ($url[0] === NULL || $url[0] === '') {
-  include ('pages/main/default.php');
-} else if (file_exists('pages/main/'.$url[0].'.php')) {
-  include ('pages/main/'.$url[0].'.php');
-} else {
-  include ('pages/main/404.php');
-}
-
+$page = $url[0] ?? '';
+if ($page === '') $page = 'default';
+if (!in_array($page, ['default', 'news', 'contacts', 'changelog'], true)) { http_response_code(404); $page = '404'; }
+include 'tpl/main/header.tpl';
+include 'pages/main/' . $page . '.php';
 include ('tpl/main/footer.tpl');

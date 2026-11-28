@@ -100,6 +100,8 @@ $currentyear = date("Y");
   }
   </style>
 
+<meta name="csrf-token" content="<?=snt_csrf_token()?>">
+<script src="/js/security.js" defer></script>
 </head>
 <body>
 
@@ -203,7 +205,7 @@ $currentyear = date("Y");
       <!-- partial:partials/_sidebar.html -->
       <?php include ('tpl/cab/tpl_leftpanel.tpl'); ?>
       <!-- partial -->
-      <?php include ($content); ?>
+      <?=$pageHtml?>
     </div>
     <!-- page-body-wrapper ends -->
   </div>
@@ -331,7 +333,7 @@ $currentyear = date("Y");
   function payElectricOnline() {
     var payAmount = document.getElementById("electricAmount").value;
 
-    $.post("/pages/cab/ajax/payElectricOnline.php", {user: '<?=$user_data["id"]?>', amount: payAmount}, onAjaxSuccess);
+    $.post("/pages/cab/ajax/payElectricOnline.php", {user: '<?=$user_data["id"]?>', amount: payAmount, request_key: $('#paymentRequestKey').val()}, onAjaxSuccess).fail(function(xhr) { var reply = xhr.responseJSON; alert(reply && (reply.error || reply.text) || 'Не удалось получить ответ. Повторите запрос в этой форме.'); });
     function onAjaxSuccess(data)
     {
 		console.log(data);
@@ -339,6 +341,8 @@ $currentyear = date("Y");
         response = JSON.parse(data)
         if (response.status == 'OK') {
           location.href = response.url;
+        } else if (response.status == 'PAID') {
+          Swal.fire({icon: 'info', text: response.text}).then(function() { location.reload(); });
         } else {
           Swal.fire({
             icon: 'error',
@@ -358,7 +362,7 @@ $currentyear = date("Y");
   function payMembershipOnline() {
     var payAmount = document.getElementById("electricAmount").value;
 
-    $.post("/pages/cab/ajax/payMembershipOnline.php", {user: '<?=$user_data["id"]?>', amount: payAmount}, onAjaxSuccess);
+    $.post("/pages/cab/ajax/payMembershipOnline.php", {user: '<?=$user_data["id"]?>', amount: payAmount, request_key: $('#paymentRequestKey').val()}, onAjaxSuccess).fail(function(xhr) { var reply = xhr.responseJSON; alert(reply && (reply.error || reply.text) || 'Не удалось получить ответ. Повторите запрос в этой форме.'); });
     function onAjaxSuccess(data)
     {
 		console.log(data);
@@ -367,6 +371,8 @@ $currentyear = date("Y");
         response = JSON.parse(data)
         if (response.status == 'OK') {
           location.href = response.url;
+        } else if (response.status == 'PAID') {
+          Swal.fire({icon: 'info', text: response.text}).then(function() { location.reload(); });
         } else {
           Swal.fire({
             icon: 'error',
@@ -386,13 +392,15 @@ $currentyear = date("Y");
   function payTargetOnline() {
     var payAmount = document.getElementById("electricAmount").value;
 
-    $.post("/pages/cab/ajax/payTargetOnline.php", {user: '<?=$user_data["id"]?>', amount: payAmount}, onAjaxSuccess);
+    $.post("/pages/cab/ajax/payTargetOnline.php", {user: '<?=$user_data["id"]?>', amount: payAmount, request_key: $('#paymentRequestKey').val()}, onAjaxSuccess).fail(function(xhr) { var reply = xhr.responseJSON; alert(reply && (reply.error || reply.text) || 'Не удалось получить ответ. Повторите запрос в этой форме.'); });
     function onAjaxSuccess(data)
     {
       if (IsJsonString(data)) {
         response = JSON.parse(data)
         if (response.status == 'OK') {
           location.href = response.url;
+        } else if (response.status == 'PAID') {
+          Swal.fire({icon: 'info', text: response.text}).then(function() { location.reload(); });
         } else {
           Swal.fire({
             icon: 'error',

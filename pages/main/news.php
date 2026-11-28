@@ -1,4 +1,6 @@
 <?php
+if (!defined('SNT_BOOTSTRAPPED')) { http_response_code(404); exit; }
+
 
 if (isset($get['id'])) {
   $result_news = $db->getAll("SELECT * FROM `news` WHERE `id` = ?i", $get['id']);

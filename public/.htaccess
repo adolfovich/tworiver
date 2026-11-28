@@ -1,0 +1,12 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset utf-8
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^index\.php$ - [L]
+# Only approved static extensions are served directly.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule \.(?:css|js|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot|otf)$ - [L,NC]
+RewriteRule ^ index.php [L]

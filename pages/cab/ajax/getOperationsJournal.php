@@ -26,13 +26,13 @@ if (isset($_SESSION['id'])) {
       }
 
       if (isset($form['optype']) && $form['optype'] != 0) {
-        $optype_q = ' op_type = '.$form['optype'];
+        $optype_q = $db->parse(' op_type = ?i', $form['optype']);
       } else {
         $optype_q = '';
       }
 
       if (isset($form['balancetype']) && $form['balancetype'] != 0) {
-        $balancetype_q = ' 	balance_type = '.$form['balancetype'];
+        $balancetype_q = $db->parse(' balance_type = ?i', $form['balancetype']);
       } else {
         $balancetype_q = '';
       }
@@ -61,7 +61,7 @@ if (isset($_SESSION['id'])) {
       }
 
       if ($form['comment']) {
-        $comment_q = "  comment LIKE '%".$form['comment']."%'" ;
+        $comment_q = $db->parse(' comment LIKE ?s', '%'.$form['comment'].'%') ;
       } else {
         $comment_q = '';
       }

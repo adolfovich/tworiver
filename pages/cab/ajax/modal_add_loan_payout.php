@@ -24,7 +24,7 @@ if (isset($_SESSION['id'])) {
 
     $json['header'] = 'Выплата по договору займа '.$loan_data['agreement_num']; //
 		
-    $json['html'] .= '<form id="add_loan_payout">';
+    $json['html'] .= '<form id="add_loan_payout"><input type="hidden" name="command_key" value="'.bin2hex(random_bytes(32)).'">';
 
     $json['html'] .= '<input type="hidden" name="loan_id" value="'.$loan_data['id'].'">';
 	

@@ -1,0 +1,47 @@
+name: Project checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0.46
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-only
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: snt_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pfixture-only"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      SNT_DB_HOST: 127.0.0.1
+      SNT_DB_USER: root
+      SNT_DB_PASSWORD: fixture-only
+      SNT_DB_NAME: snt_ci
+      SNT_ENABLE_EXTERNAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, mbstring, curl, fileinfo
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: composer install --no-dev --no-interaction --no-plugins --no-scripts
+      - run: python tests/quality.py --profile ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: temp/release-check.json

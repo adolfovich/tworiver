@@ -21,6 +21,7 @@ if (isset($_SESSION['id'])) {
 
     $json['header'] = 'Добавление '.$type.' взноса';
     $json['html'] .= '<form id="add_contribution">';
+    $json['html'] .= '<input type="hidden" name="command_key" value="'.bin2hex(random_bytes(32)).'">';
 
     $json['html'] .= '<input type="hidden" name="contribution_type" value="'.$type_id.'"/>';
 

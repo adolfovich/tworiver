@@ -1,0 +1,25 @@
+<?php
+// Copy to _secrets.local.php or configure environment variables. Never commit real values.
+return [
+    'SNT_WAVIOT_LOGIN' => '',
+    'SNT_WAVIOT_PASSWORD' => '',
+    'SNT_BANK_ELECTRIC_USER' => '',
+    'SNT_BANK_ELECTRIC_PASSWORD' => '',
+    'SNT_BANK_MEMBERSHIP_USER' => '',
+    'SNT_BANK_MEMBERSHIP_PASSWORD' => '',
+    'SNT_BANK_TARGET_USER' => '',
+    'SNT_BANK_TARGET_PASSWORD' => '',
+    'SNT_SMTP_1_USERNAME' => '',
+    'SNT_SMTP_2_USERNAME' => '',
+    'SNT_SMTP_1_PASSWORD' => '',
+    'SNT_SMTP_2_PASSWORD' => '',
+    'SNT_SMS_LOGIN' => '',
+    'SNT_SMS_PASSWORD' => '',
+    'SNT_SMTP_FROM' => '',
+    'SNT_SMTP_CONFIG_PASSWORD' => '',
+    'SNT_TEST_DB_HOST' => '',
+    'SNT_TEST_DB_USER' => '',
+    'SNT_TEST_DB_PASS' => '',
+    'SNT_TEST_DB_NAME' => '',
+    'SNT_ENABLE_EXTERNAL' => '0',
+];

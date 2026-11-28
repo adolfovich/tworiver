@@ -39,7 +39,7 @@
                 </div>
               </div>
               <div class="col-md-3 ">
-			  <?php if ($core->cfgRead('pay_enable') == 1) { ?>
+			  <?php if ($viewSettings['pay_enable'] == 1) { ?>
                 <div class="mb-3" style="font-size: 2em; width: 100%;"><a href="#" class="btn btn-success btn-sm btn-block" onClick="loadModal('modal_pay_electric')">Оплатить</a></div>
 			  <?php } else { ?>
 				<div class="mb-3" style="font-size: 2em; width: 100%;"><a href="#" class="btn btn-secondary btn-sm btn-block" disabled>Оплата отключена</a></div>
@@ -67,7 +67,7 @@
       </div>
     <?php } else { ?>
       <?php foreach ($contracts as $contract) { ?>
-      <?php $counters = getCounters($contract['id']); ?>
+      <?php $counters = $countersByContract[$contract['id']]; ?>
       <div class="row" >
         <div class="col-md-12 grid-margin stretch-card">
           <div class="card border-bottom-0">
@@ -163,7 +163,7 @@
                         <?=$act['comment']?>
                       </div>
                       <div class="col-sm-1">
-                        <a href="/<?=$act['path']?>" target="_blank"><i class="fa fa-download" aria-hidden="true"></i></a>
+                        <a href="/download.php?kind=act&amp;id=<?=(int)$act['id']?>" target="_blank"><i class="fa fa-download" aria-hidden="true"></i></a>
                       </div>
                     </div>
                   </li>

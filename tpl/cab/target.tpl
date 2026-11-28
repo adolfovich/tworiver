@@ -36,7 +36,7 @@
                 </div>
 
                 <div class="col-md-6 ">
-                  <?php if ($core->cfgRead('pay_enable') == 1) { ?>
+                  <?php if ($viewSettings['pay_enable'] == 1) { ?>
                     <div class="mb-3" style="font-size: 2em; width: 100%;"><a href="#" class="btn btn-success btn-sm btn-block" onClick="loadModal('modal_pay_target')">Оплатить</a></div>
                   <?php } else { ?>
                   <div class="mb-3" style="font-size: 2em; width: 100%;"><a href="#" class="btn btn-secondary btn-sm btn-block" disabled ">Оплата отключена</a></div>

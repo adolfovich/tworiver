@@ -1,7 +1,23 @@
 .ftpconfig
 _conf.php
+_secrets.local.php
+/backups/
 
 uploads/*.*
 /uploads/
 .idea/
 /temp/
+__pycache__/
+
+/storage/dependencies/
+/storage/imports/*
+!/storage/imports/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+/public/css/
+/public/js/
+/public/img/
+/public/fonts/
+/public/vendor/
+/public/vendors/

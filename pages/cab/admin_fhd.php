@@ -1,4 +1,6 @@
 <?php
+if (!defined('SNT_BOOTSTRAPPED')) { http_response_code(404); exit; }
+
 
 
 
@@ -8,14 +10,15 @@ if (isset($form['fhd_delete_id'])) {
 }
 
 if (isset($form['fhd_upload'])) {
+  snt_validate_upload($_FILES['fhd_file'] ?? null);
   //var_dump($_FILES);
 
   $permitted_chars = '0123456789abcdefghijklmnopqrstuvwxyz';
   $file_name = explode('.', $_FILES["fhd_file"]['name']);
   //var_dump(end($file_name));
-  $rand_name = substr(str_shuffle($permitted_chars), 0, 10);
+  $rand_name = bin2hex(random_bytes(16));
 
-  $uploaddir = $_SERVER['DOCUMENT_ROOT'].'/uploads/';
+  $uploaddir = SNT_ROOT.'/uploads/';
   $uploadfile = $uploaddir . $rand_name.'.'.end($file_name);
 
   if (move_uploaded_file($_FILES["fhd_file"]['tmp_name'], $uploadfile)) {
@@ -36,7 +39,7 @@ if (isset($form['fhd_upload'])) {
         'date_start' => $form['uploadActDateFrom'],
         'date_end' => $form['uploadActDateTo'],
         'comment' => $form['uploadActComment'],
-        'path' => 'uploads/'.$rand_name.'.'.$file_name[1],
+        'path' => 'uploads/'.$rand_name.'.'.strtolower(end($file_name)),
         'type' => $form['uploadActType'],
         'visible' => $form['uploadActVisible']
       ];

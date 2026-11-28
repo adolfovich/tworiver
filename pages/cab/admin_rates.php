@@ -1,4 +1,6 @@
 <?php
+if (!defined('SNT_BOOTSTRAPPED')) { http_response_code(404); exit; }
+
 
 
 if ($user_data['is_admin']) {
