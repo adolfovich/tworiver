@@ -9,6 +9,11 @@ final class Migrator
     public static function normalize($sql)
     {
         $sql=preg_replace('/ AUTO_INCREMENT=\d+/', '', $sql);
+        // MySQL 8.0 releases spell the same three-byte charset differently.
+        // Skip literals and identifiers: their contents are not schema keywords.
+        $quoted = "'(?:[^'\\\\]|\\\\.|'')*'|\"(?:[^\"\\\\]|\\\\.|\"\")*\"|`(?:[^`]|``)*`";
+        $sql=preg_replace('/(?:'.$quoted.')(*SKIP)(*F)|\b(CHARACTER SET\s+|CHARSET=)utf8\b/', '${1}utf8mb3', $sql);
+        $sql=preg_replace('/(?:'.$quoted.')(*SKIP)(*F)|\b(COLLATE[ =]+)utf8_([a-z0-9_]+)\b/', '${1}utf8mb3_${2}', $sql);
         // MySQL may spell out a redundant column charset after recreating a table.
         $sql=preg_replace('/ CHARACTER SET ([a-z0-9]+) COLLATE (\1_[a-z0-9_]+)/', ' COLLATE $2', $sql);
         return trim($sql);

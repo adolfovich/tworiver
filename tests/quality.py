@@ -53,7 +53,7 @@ try:
     composer = [args.php,args.composer] if args.composer else ['composer']
     run('composer validate', composer+['validate','--no-check-publish'])
     run('platform requirements', composer+['check-platform-reqs','--no-dev'])
-    for test in ['bootstrap','architecture','static_analysis','receipts','structure']:
+    for test in ['bootstrap','architecture','static_analysis','receipts','structure','migration_normalization']:
         run(test, [args.php, 'tests/'+test+'.php'])
     for script in ['assets/js/security.js','assets/js/admin-users.js']:
         run('JS syntax:'+script,[args.node,'--check',script])
