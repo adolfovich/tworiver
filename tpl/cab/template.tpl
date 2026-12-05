@@ -288,8 +288,20 @@ $currentyear = date("Y");
 }
 
 
-  $('#upladIndications').submit(function(){
+  $('#upladIndications').submit(function(event){
       event.preventDefault();
+      function showImportMessage(message, color) {
+          $('#uploadIndicationsMsg').empty().append($('<p>').css('color', color).text(message));
+      }
+      if (window.FormData === undefined) {
+          showImportMessage('Ваш браузер не поддерживает загрузку файлов.', 'red');
+          return;
+      }
+      if (!$('#csvFile')[0].files.length) {
+          showImportMessage('Выберите CSV-файл с показаниями.', 'red');
+          return;
+      }
+      $('#uploadIndicationsMsg').empty();
       $('#upladIndicationsButton').attr('disabled', 'disabled');
       $('#upladIndicationsButton').attr('value', 'Идет загрузка ...');
 
@@ -308,20 +320,20 @@ $currentyear = date("Y");
               contentType: false,
               processData: false,
               data: formData,
-              dataType : 'html',
-              success: function(data){
-                  console.log(data);
-                  if (IsJsonString(data)) {
-                      response = JSON.parse(data)
-                      if (response.status === 'OK') {
-                          $('#uploadIndicationsMsg').html('<p style="color:green;">'+response.msg+'</p>');
+              dataType : 'json',
+              success: function(response){
+                      if (response && response.status === 'OK') {
+                          showImportMessage(response.msg, 'green');
                           $("#csvFile").val('');
                       } else {
-                          $('#uploadIndicationsMsg').html('<p style="color:red;">Ошибка: '+response.error+'</p>');
+                          showImportMessage('Ошибка: '+(response && response.error || 'Неожиданный ответ сервера'), 'red');
                       }
-                  } else {
-                      $('#uploadIndicationsMsg').html('<p style="color:red;">Ошибка: Неверный JSON</p>');
-                  }
+              },
+              error: function(xhr){
+                  var reply = xhr.responseJSON;
+                  showImportMessage('Ошибка: '+(reply && reply.error || (xhr.status ? 'Сервер вернул HTTP '+xhr.status+'. Посмотрите ответ запроса в разделе Network.' : 'Нет связи с сервером.')), 'red');
+              },
+              complete: function(){
                   $('#upladIndicationsButton').removeAttr("disabled");
                   $('#upladIndicationsButton').attr('value', 'Загрузить');
               }
